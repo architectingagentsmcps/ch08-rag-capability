@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "chapter": 8,
+  "checks": [
+    "six domains: actual LangChain -> native MCP -> PostgreSQL exact citations",
+    "draft preview is explicit",
+    "missing-source and unsupported-task abstention",
+    "ingested chunk text, hashes and character offsets inspectable"
+  ],
+  "artifacts": {
+    "chunks": 94
+  },
+  "qualification": "Deterministic author-machine acceptance, not production or independent review"
+}

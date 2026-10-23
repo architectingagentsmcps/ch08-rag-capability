@@ -1,0 +1,103 @@
+{
+  "number": 8,
+  "slug": "rag-capability",
+  "title": "Retrieve Before You Answer",
+  "goal": "Ingest original lessons into exact-span chunks and run a LangChain/MCP extractive retrieval pipeline.",
+  "port": 8287,
+  "knowledge": {
+    "about": "Chapter 8: Retrieve Before You Answer. Ingest original lessons into exact-span chunks and run a LangChain/MCP extractive retrieval pipeline. Original partial v1.1 corpus; independent review pending; no real-device writes or certification guarantee.",
+    "concept": "Ingest original lessons into exact-span chunks and run a LangChain/MCP extractive retrieval pipeline. Change one input, retain the adverse result, then explain the boundary.",
+    "architecture": "React -> API -> actual LangChain Runnable stages -> native search_chunks MCP tool -> PostgreSQL chunks -> exact evidence validation. Ingested sources and offsets are inspectable. No model or embedding call is required for this extractive baseline.",
+    "patterns": "Retrieve, select a supported factual span, then verify against the current source. A score ranks lexical overlap, not truth. Draft sources require explicit preview approval.",
+    "formulas": "Lexical cosine = dot(query, chunk) / (norm(query) * norm(chunk)). Citation text must equal source[start:end], with matching source and corpus hashes.",
+    "models": "Default: deterministic control and extractive evidence, no model or embedding calls. Azure is opt-in only for the common comparison proposer; it does not authorize memory writes or validate facts. Live Azure is not qualified by these tests.",
+    "code": "chapter_features.py registers the distinct contracts and behavior. Chapter 8 additionally uses retrieval.py for indexing and the LangChain pipeline. core.py and the separate agent/MCP modules preserve the common comparison baseline.",
+    "tools": "Python, FastAPI, Pydantic, SQLAlchemy, PostgreSQL, native MCP, React, TypeScript, Vite, Docker Compose and pytest. LangChain Core is actually used by Chapter 8's Runnable pipeline. No vector database, embedding model or Temporal execution is falsely claimed by these chapters."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What must survive chunking?",
+      "options": [
+        "Source identity, hash and exact offsets",
+        "Only a summary",
+        "Only a model name",
+        "Only a screenshot"
+      ],
+      "correct": 0,
+      "explanation": "Source identity, hash and exact offsets."
+    },
+    {
+      "id": "q2",
+      "question": "What is the default answer when evidence is insufficient?",
+      "options": [
+        "A fabricated fact",
+        "Explicit abstention",
+        "A silent provider switch",
+        "A new certification claim"
+      ],
+      "correct": 1,
+      "explanation": "Explicit abstention."
+    },
+    {
+      "id": "q3",
+      "question": "Is a retrieval score a probability of truth?",
+      "options": [
+        "Always",
+        "Only above one",
+        "No",
+        "Only with LangChain"
+      ],
+      "correct": 2,
+      "explanation": "No."
+    },
+    {
+      "id": "q4",
+      "question": "May draft teaching sources be silently called approved?",
+      "options": [
+        "Yes",
+        "Only in Docker",
+        "Only with a citation",
+        "No, draft preview requires explicit opt-in"
+      ],
+      "correct": 3,
+      "explanation": "No, draft preview requires explicit opt-in."
+    },
+    {
+      "id": "q5",
+      "question": "What does this deterministic pipeline generate?",
+      "options": [
+        "An unrestricted essay",
+        "An exact supported source span",
+        "A device command",
+        "An exam pass"
+      ],
+      "correct": 1,
+      "explanation": "An exact supported source span."
+    },
+    {
+      "id": "q6",
+      "question": "What does a source/index mismatch require?",
+      "options": [
+        "Ignoring the hash",
+        "Guessing offsets",
+        "An explicit failure and re-ingestion",
+        "An automatic answer"
+      ],
+      "correct": 2,
+      "explanation": "An explicit failure and re-ingestion."
+    },
+    {
+      "id": "q7",
+      "question": "What framework actually wires the retrieval stages?",
+      "options": [
+        "LangChain Runnable pipeline",
+        "An unused logo",
+        "Temporal in this chapter",
+        "A CSS animation"
+      ],
+      "correct": 0,
+      "explanation": "LangChain Runnable pipeline."
+    }
+  ]
+}
